@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { achievements, certifications, education, profile, projects, type ProfileId } from '../data/portfolio';
+import { profile, projects, type ProfileId } from '../data/portfolio';
 import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
@@ -37,16 +37,16 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
   const meta = [
-    education[0].period.split(' – ')[0].split(' ')[1] + ' – Present',
-    'B.Tech AI & ML',
-    `${projects.length} Originals`,
-    `${certifications.length} Certifications`,
+    '2023 – 2027',
+    'B.Tech CSE',
+    `${projects.length}+ Featured Projects`,
+    'Google Student Ambassador 2026',
   ];
 
   const floating = [
-    { text: education[0].score, sub: 'B.Tech AI & ML', pos: 'left-[2%] top-[30%]', depth: 1 },
-    { text: `${achievements[0].title}`, sub: achievements[0].org, pos: 'right-[0%] top-[18%]', depth: -1 },
-    { text: 'Java · React · Node.js', sub: 'Primary stack', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
+    { text: 'CGPA: 8.48 / 10', sub: 'B.Tech CSE', pos: 'left-[2%] top-[30%]', depth: 1 },
+    { text: 'Selected for Scholarship', sub: 'HDFC Bank Parivartan ECSS', pos: 'right-[0%] top-[18%]', depth: -1 },
+    { text: 'Python · React.js · RAG', sub: 'Core stack', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
   ];
 
   return (
@@ -167,7 +167,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
                 onClick={() => scrollTo('#originals')}
                 className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
               >
-                <span className="text-xl leading-none">＋</span> My Work
+                <span className="text-xl leading-none">＋</span> Explore My Work
               </button>
             )}
           </Magnetic>
@@ -177,7 +177,8 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
             aria-label="More info"
             className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-lg text-bone transition hover:border-bone hover:bg-white/10"
           >
-            ⓘ
+            <span aria-hidden>ⓘ</span>
+            <span className="sr-only">More About Me</span>
           </button>
         </motion.div>
       </motion.div>

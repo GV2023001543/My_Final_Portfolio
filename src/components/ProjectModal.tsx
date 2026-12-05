@@ -10,6 +10,15 @@ const block = {
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: EASE } },
 };
 
+function DetailBlock({ title, text }: { title: string; text: string }) {
+  return (
+    <section className="rounded-xl border border-white/10 bg-ink p-5">
+      <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-crimson-2">{title}</h3>
+      <p className="text-sm leading-relaxed text-bone/75">{text}</p>
+    </section>
+  );
+}
+
 export default function ProjectModal({ project, onClose, onSwitch }: { project: Project; onClose: () => void; onSwitch: (p: Project) => void }) {
   useScrollLock(true);
   const scroller = useRef<HTMLDivElement>(null);
@@ -101,9 +110,26 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
                     data-cursor="link"
                     className="flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
                   >
-                    GitHub ↗
+                    View on GitHub ↗
                   </a>
                 </Magnetic>
+              </motion.div>
+            )}
+            {project.liveUrl && (
+              <motion.div variants={block} className="mt-3">
+                <Magnetic>
+                  <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center rounded-md border border-white/20 px-6 text-[15px] font-semibold text-bone">
+                    View Live Demo ↗
+                  </a>
+                </Magnetic>
+              </motion.div>
+            )}
+
+            {(project.problem || project.solution || project.challenge) && (
+              <motion.div variants={block} className="mt-10 grid gap-4 md:grid-cols-3">
+                {project.problem && <DetailBlock title="Problem" text={project.problem} />}
+                {project.solution && <DetailBlock title="Solution" text={project.solution} />}
+                {project.challenge && <DetailBlock title="Technical Challenge" text={project.challenge} />}
               </motion.div>
             )}
 
@@ -167,7 +193,7 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
 
             {/* more like this */}
             <motion.section variants={block} className="mt-14 border-t border-white/10 pt-8">
-              <h3 className="mb-4 font-sans text-lg font-semibold text-bone">More Originals</h3>
+              <h3 className="mb-4 font-sans text-lg font-semibold text-bone">More Projects</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 {more.map((p) => (
                   <button

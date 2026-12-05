@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
-import { education, experience, profile } from '../data/portfolio';
+import { education, profile } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
 
 export default function About() {
   const facts = [
-    { k: 'Now', v: 'B.Tech, AI & ML', s: `${education[0].school} · ${education[0].score}` },
-    { k: 'Training', v: `${experience[0].role}, ${experience[0].company}`, s: experience[0].period },
-    { k: 'Primary language', v: 'Java', s: 'with Python, C, C++' },
+    { k: 'Now', v: 'B.Tech, CSE', s: `${education[0].school} · ${education[0].score}` },
+    { k: 'Internships', v: 'Frontend & Python', s: 'RQB Technologies · PrepInsta Prime' },
+    { k: 'Primary stack', v: 'Python + React.js', s: 'with TypeScript and SQL' },
     { k: 'Based in', v: profile.location, s: 'India' },
   ];
 
@@ -53,7 +53,9 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 1, ease: EASE }}
           >
-            “{profile.intro}”
+            “I am a Computer Science and Engineering undergraduate at GITAM, Visakhapatnam, interested in software engineering, full-stack development, and applied AI. I enjoy transforming ideas into practical applications, solving technical problems, and building products that combine reliable engineering with intelligent capabilities.
+            <br /><br />
+            My experience includes frontend development, Python programming, AI-powered applications, retrieval-augmented generation, and database-driven web applications.”
           </motion.p>
           <p className="mt-4 text-sm text-mist">— {profile.fullName}</p>
 

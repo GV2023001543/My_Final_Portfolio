@@ -1,13 +1,11 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { profile } from '../data/portfolio';
-import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
 import { SeriesMark } from './Poster';
 
-export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
+export default function FinalCTA() {
   const ref = useRef<HTMLElement>(null);
-  const { scrollTo } = useSmoothScroll();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.2'] });
   const spacing = useTransform(scrollYProgress, [0, 1], ['0.6em', '0.02em']);
   const blur = useTransform(scrollYProgress, [0, 1], ['blur(16px)', 'blur(0px)']);
@@ -31,13 +29,13 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
       >
-        The Next Episode
+        The Finale
       </motion.p>
       <motion.h2
         className="relative font-display leading-[0.85] text-bone"
         style={{ fontSize: 'clamp(3.4rem, 13vw, 12rem)', letterSpacing: spacing, filter: blur, opacity }}
       >
-        TO BE CONTINUED…
+        THANK YOU
       </motion.h2>
 
       <motion.div
@@ -50,6 +48,10 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
         <p className="font-sans text-2xl font-semibold tracking-[0.2em] text-bone sm:text-3xl">{profile.displayName.toUpperCase()}</p>
         <p className="mt-2 text-xs font-semibold tracking-[0.4em] text-mist sm:text-sm">{profile.role.toUpperCase()}</p>
       </motion.div>
+
+      <p className="relative mt-6 max-w-2xl text-sm leading-relaxed text-bone/75 sm:text-base">
+        Interested in building impactful software and intelligent applications? Let's connect and create something meaningful.
+      </p>
 
       <motion.div
         className="relative mt-10 flex flex-wrap justify-center gap-3"
@@ -78,15 +80,6 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
           </motion.div>
         ))}
       </motion.div>
-
-      <div className="relative mt-16 flex flex-wrap justify-center gap-6 text-xs font-semibold tracking-[0.24em] text-smoke">
-        <button type="button" onClick={() => scrollTo(0, { offset: 0 })} className="hover:text-bone">
-          ↺ WATCH AGAIN
-        </button>
-        <button type="button" onClick={onReplay} className="hover:text-bone">
-          ▶ REPLAY OPENING
-        </button>
-      </div>
 
       <footer className="absolute inset-x-0 bottom-0 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
         <div className="mb-2 text-base">
